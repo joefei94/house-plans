@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>东边户 · 六案空间对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#203934;font:15px "Microsoft YaHei",sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:19px 3%;border-bottom:1px solid #dbded5;background:#fffef9}b{font-size:20px}small,footer{color:#61736c;font-size:13px}button,a{font:inherit;border:none;border-radius:9px;padding:10px 14px;cursor:pointer;background:#e7ebe3;color:inherit;text-decoration:none}button:hover,a:hover{background:#d4e4db}button.on,nav button.on,a.primary{background:#164e43;color:white}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:21px;padding:20px 3% 10px}nav{display:block}nav button{display:flex;align-items:center;text-align:left;width:100%;padding:15px 12px;gap:14px;margin-bottom:9px;background:#fffef9;border:1px solid #e1e2d9}nav strong{font:26px Georgia}nav span{font-size:12px;display:block;opacity:.78;margin-top:6px}section{border:1px solid #dde0d6;background:#fffef9;border-radius:16px;overflow:hidden}.row{padding:13px 18px;justify-content:space-between}.row div{display:flex;gap:5px;flex-wrap:wrap}.row button{font-size:13px;padding:8px 11px}#stage{position:relative;height:clamp(410px,61vh,900px);background:radial-gradient(#fffdf7,#e9eae3);overflow:hidden}canvas,#still{width:100%;height:100%;object-fit:contain;display:block;touch-action:none;cursor:grab}#still{background:white;cursor:zoom-in;touch-action:auto}#stage em{position:absolute;top:14px;left:18px;color:#45665d;pointer-events:none;font:italic 15px Georgia}#stage [hidden]{display:none}aside{padding:10px 3px;line-height:1.85;font-size:14px}footer{padding:5px 3% 20px;justify-content:space-between}#info{color:#1a564a}#tools{justify-content:center}
+@media(max-width:900px){main{display:flex;flex-direction:column;gap:6px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{margin:0;font-size:13px;gap:6px;padding:8px}nav span{display:none}nav strong{font-size:18px}aside{grid-column:1/-1;padding:6px}#stage{height:48vh}.row{padding:10px}header{padding:12px}a{font-size:13px}}
+</style>
+<header><b>东边户　/　空间方案对照</b><small>V11　·　建筑 133 ㎡　/　套内 107 ㎡</small><div><a id="pic" target="_blank">原生渲染图 ↗</a> <a id="file" class="primary" download>下载 .sh3d</a></div></header>
+<main><nav id="list"></nav><section><div class="row"><b id="name"></b><div id="modes"></div></div><div id="stage"><canvas id="cv"></canvas><img id="still" hidden><em id="badge"></em></div>
+<div class="row" id="tools"><div id="views"></div><div id="adjust"></div></div></section></main>
+<footer><span id="hint"></span><span>概念方案 · 玻璃及移门为示意，结构与排水条件待核实</span></footer>
+<script src="models/three.min.js"></script><script src="models/layouts.js"></script>
+<script>
+const $=id=>document.getElementById(id),T=window.THREE,data=window.layouts
+const meta={
+A:['实用舒适','收纳 · 家庭活动','沙发背柜与东侧家政柜分担收纳。南窗前保留长凳，客厅右半侧留给活动。'],
+B:['横厅会客','围合沙发 · 双人茶席','坐在长沙发上正对南窗。客厅右侧留出茶席，餐厅改为六人圆桌。'],
+C:['家庭共享','双人办公 · 亲子阅读','玻璃隔断围出双人办公区，书柜对着阅读区。南窗一侧留出通道。'],
+E:['玄关缓冲','四扇中开 · 干湿分离','玻璃门向厨房两侧收拢。进门短墙遮住换鞋区，公卫外侧并排设置洗手台与洗烘塔。'],
+F:['公卫三分离','右收三联动 · 独立如厕','厨房门向右收。公卫划分独立淋浴、如厕与洗漱区，重点比较两扇门前的活动空间。'],
+G:['独立洗烘柜','左收三联动 · 四人餐桌','厨房门向左收。洗烘柜向餐厅借位，换取宽敞的洗手区，餐桌缩至四人。']}
+let id='A',mode=0,scene,cam,renderer,root,low=true,alpha=-.22,elev=1.05,X=760,Y=480,span=1150,focus=0
+function btn(parent,label,fn){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;$(parent).append(b);return b}
+function mark(p,n){[...$(p).children].forEach((b,i)=>b.classList.toggle('on',i==n))}
+for(let k in meta)btn('list','<strong>'+k+'</strong><div>'+meta[k][0]+'<span>'+meta[k][1]+'</span></div>',()=>select(k))
+$('list').insertAdjacentHTML('beforeend','<aside id="info"></aside>')
+;['互动 3D','平面图','原生渲染'].forEach((n,i)=>btn('modes',n,()=>show(i)))
+const views=[[760,480,1150],[575,262,670],[935,290,475],[743,708,615],[1320,665,680]]
+;['全屋','玄关餐厨','公卫','横厅','主卧'].forEach((n,i)=>btn('views',n,()=>{focus=i;[X,Y,span]=views[i];alpha=i?0:-.22;elev=i?1.29:1.05;mark('views',i);show(0)}))
+let heightBtn=btn('adjust','切换全高墙',()=>{low=!low;show(0)})
+btn('adjust','俯视',()=>{alpha=0;elev=1.569;show(0)})
+btn('adjust','−',()=>zoom(1.2));btn('adjust','＋',()=>zoom(.83))
+function select(k){id=k;mark('list',Object.keys(meta).indexOf(k));$('name').textContent=k+'　'+meta[k][0];$('info').innerHTML=meta[k][2]+'<br><br><small>切换方案保留视角。A / B / C 建议对比横厅，E / F / G 建议对比玄关餐厨与公卫。</small>';$('pic').href='models/'+k+'.png';$('file').href='models/'+k+'.sh3d';show(mode)}
+function show(m){
+ mode=renderer?m:m||2;mark('modes',mode);$('cv').hidden=!!mode;$('still').hidden=!mode;$('tools').style.display=mode?'none':'flex'
+ $('hint').textContent=!renderer?'当前浏览器未启用 WebGL，可查看原生渲染与平面图。':mode?'点击图片打开高清原图':'拖动旋转 · 滚轮缩放 · 右键拖动平移 · 方向键切换方案 · 家具为简化造型'
+ $('badge').textContent=mode?'':id+'  /  '+(low?'低墙视图':'全高视图')
+ if(mode){$('still').src=mode==1?'plan-'+id+'.svg':'models/'+id+'.png';return}
+ heightBtn.textContent=low?'切换全高墙':'切换低墙';build();draw()
+}
+$('still').onclick=()=>open($('still').src)
+const mats={},geo={}
+function piece(x,y,z,w,d,h,c,cyl=false,angle=0){
+ if(Math.min(w,d,h)<=0)return
+ let key=cyl?'c':'b',g=geo[key]??=(cyl?new T.CylinderGeometry(.5,.5,1,32):new T.BoxGeometry())
+ let glass=c=='#86baca',mat=mats[c]??=new T.MeshStandardMaterial({color:c,roughness:.84,transparent:glass,opacity:glass?.36:1,depthWrite:!glass})
+ let b=new T.Mesh(g,mat);b.position.set(x+w/2,z+h/2,y+d/2);b.scale.set(w,h,d);b.rotation.y=-angle;b.receiveShadow=true;b.castShadow=!glass;root.add(b)
+}
+function build(){
+ if(root)scene.remove(root);root=new T.Group();scene.add(root)
+ const rows=data[id],wood='#c89c72',oak='#e4c7a6',white='#fffaf0',dark='#45545a',glass='#86baca',soft=({B:'#bd8064',C:'#7296a7'})[id]||'#739f94',H=low?72:300
+ const rect=(x,y,w,d,c)=>piece(x,y,-9,w,d,9,c)
+ rect(0,530,1520,430,'#e6d7bf');rect(135,205,665,325,'#e6d7bf');rect(800,445,720,85,'#e6d7bf');rect(370,0,430,205,'#deded2');rect(800,145,235,300,'#cddedb');rect(1035,145,295,300,'#e6d7bf');rect(1330,145,190,300,'#cddedb');rect(800,0,90,145,'#ced1c9')
+ for(let row of rows){
+ let [kind,x,y,u,v,t]=row
+ if(kind!='W')continue
+ let vertical=x==u,len=Math.abs(vertical?v-y:u-x),start=vertical?Math.min(y,v):Math.min(x,u)
+ function segment(a,b,z,h,c){if(vertical)piece(x-t/2,a,z,t,b-a,h,c);else piece(a,y-t/2,z,b-a,t,h,c)}
+ function solid(a,b){segment(a,b,0,H-3,'#fffaf1');segment(a,b,H-3,3,low?'#4a5e60':'#ded9cb')}
+ let holes=rows.filter(([k,_,n,l,q,w,r])=>k=='O'&&!!(r%2)==vertical&&(vertical?x==l:y==q)&&(vertical?q:l)>start&&(vertical?q:l)<start+len).sort((a,b)=>a[vertical?4:3]-b[vertical?4:3])
+ let pos=start-t/2
+ for(let [,typ,n,l,q,w,r,th,z,h] of holes){
+ let mid=vertical?q:l,a=mid-w/2,b=mid+w/2;solid(pos,a);pos=b
+ segment(a,b,0,Math.min(z,H),white);segment(a,b,z+h,H-z-h,white)
+ if(z){segment(a,b,Math.min(z,H),Math.max(4,Math.min(z+h,H)-z),glass);segment(a,b,Math.min(H,z+h),3,dark)
+ for(let j=0;j<=Math.ceil(w/145);j++){let e=a+j*w/Math.ceil(w/145);segment(e-1.5,e+1.5,Math.min(z,H),Math.min(H,z+h)-z,dark)}}
+ else if(!low)segment(a,b,0,h,oak)
+ else segment(a,b,0,1.5,wood)
+ }
+ solid(pos,start+len+t/2)
+ }
+ for(let [k,type,n,x,y,w,d,h,r,z] of rows){
+ if(k!='F')continue
+ let cx=x+w/2,cy=y+d/2,ang=r*Math.PI/2,C=Math.cos(ang),S=Math.sin(ang),[a,b]=Math.abs(r%2)==1?[d,w]:[w,d]
+ function box(i,j,l,W,D,Z,color,cyl=false){piece(cx+i*C-j*S-W/2,cy+i*S+j*C-D/2,z+l,W,D,Z,color,cyl,ang)}
+ function legs(l){for(let i of [-1,1])for(let j of [-1,1])box(i*a*.39,j*b*.38,0,4,4,l,dark)}
+ if(n=='玻璃'){let ht=low?88:h;piece(x,y,0,w,d,ht,glass);piece(x,y,ht,w,d,3,dark);for(let j of [0,1])piece(x+(w-2)*j,y+(d-2)*j,0,2,2,ht,dark);continue}
+ if(n=='轨道'&&low)continue
+ if(n=='床'){
+ let L=r==1?1:-1
+ piece(x,y,0,w,d,27,wood);piece(x+2,y+2,27,w-4,d-4,17,white);piece(x+(L==1?0:w-6),y,0,6,d,h,wood)
+ piece(x+(L==1?57:2),y+1,44,146,d-2,9,soft);piece(x+(L==1?64:130),y+1,53,11,d-2,2,'#d9dfd5')
+ for(let j of [0,1])piece(x+(L==1?12:153),y+8+j*d/2,44,39,d/2-15,12,white)
+ }else if(n=='沙发'){
+ box(0,0,5,a,b,27,soft);box(0,-b/2+9,26,a,18,56,soft)
+ let count=Math.max(1,Math.round(a/85)),size=(a-24)/count
+ for(let j=0;j<count;j++){let i=-a/2+12+(j+.5)*size;box(i,9,32,size-2,b-21,14,'#ede2d3');box(i,-b/2+24,42,size-2,13,34,soft)}
+ for(let i of [-1,1])box(i*(a/2-6),0,29,12,b,30,soft)
+ }else if(n=='座椅'){legs(43);box(0,0,43,42,42,6,soft);box(0,-18,47,42,5,35,wood)}
+ else if(n=='圆桌'){box(0,0,0,a*.37,b*.37,h-5,wood,true);box(0,0,h-5,a,b,5,oak,true)}
+ else if(['茶几','书桌','餐桌','茶席'].includes(n)){legs(h-5);box(0,0,h-5,a,b,5,oak)}
+ else if(n=='马桶'){box(0,4,0,a,b-8,41,white,true);box(0,7,41,a*.69,b*.59,2,'#b4c6ca',true);box(0,-24,0,a,15,74,white)}
+ else if(n=='电脑'){box(0,0,0,a,b,2,dark);box(0,-12,0,a,2,23,dark)}
+ else if(n=='电视'||n=='地毯'||n=='轨道'){box(0,0,0,a,b,h,n=='地毯'?'#cfc1ae':dark)}
+ else{
+ let ht=low&&h>160?113:h,metal=['冰箱','烘干机','洗衣机'].includes(n)
+ box(0,0,0,a,b,ht,metal?'#bdc9c8':wood)
+ let N=Math.max(1,Math.round(a/48))
+ for(let i=0;i<N;i++)box(-a/2+a/N*(i+.5),b/2,4,a/N-1,2,ht-6,metal?white:oak)
+ box(0,0,ht,a,b,2,metal?'#cdd7da':h<100?white:oak)
+ if(n=='台盆'||n=='水槽')box(0,0,ht+2,a*.69,b*.62,2,'#abc0c5')
+ if(n=='灶台')for(let j of [-1,1])box(j*27,0,ht+2,32,32,3,dark,true)
+ if(n.includes('洗衣')||n.includes('烘干'))box(0,b/2+1,17,43,3,45,dark)
+ }
+ }
+}
+
+function draw(){
+ if(!renderer||mode)return
+ let w=$('stage').clientWidth,h=$('stage').clientHeight,scale=Math.max(span,span*1.48*h/w)/2
+ renderer.setSize(w,h,false);cam.left=-scale*w/h;cam.right=-cam.left;cam.top=scale;cam.bottom=-scale
+ cam.position.set(X+3300*Math.sin(alpha)*Math.cos(elev),3300*Math.sin(elev)+60,Y+3300*Math.cos(alpha)*Math.cos(elev))
+ cam.lookAt(X,60,Y);cam.updateProjectionMatrix();renderer.render(scene,cam)
+}
+function zoom(f){span=Math.max(190,Math.min(2200,span*f));draw()}
+let last
+$('cv').onpointerdown=e=>{last=e;$('cv').setPointerCapture(e.pointerId)}
+$('cv').onpointerup=$('cv').onpointercancel=()=>last=null
+$('cv').onpointermove=e=>{
+ if(!last)return;let dx=e.clientX-last.clientX,dy=e.clientY-last.clientY;last=e
+ if(e.buttons==2||e.shiftKey){let f=span/$('cv').clientHeight;X-=(dx*Math.cos(alpha)+dy*Math.sin(alpha))*f;Y-=(dy*Math.cos(alpha)-dx*Math.sin(alpha))*f}
+ else{alpha-=dx*.008;elev=Math.min(1.569,Math.max(.19,elev+dy*.008))}draw()
+}
+$('cv').oncontextmenu=e=>e.preventDefault()
+$('cv').onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))}
+window.onresize=draw
+window.onkeydown=e=>{let keys=Object.keys(meta);if(['ArrowLeft','ArrowRight'].includes(e.key))select(keys[(keys.indexOf(id)+(e.key=='ArrowLeft'?5:1))%6])}
+try{
+ renderer=new T.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true,preserveDrawingBuffer:true})
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+ scene=new T.Scene();cam=new T.OrthographicCamera(-1,1,1,-1,1,7000)
+ scene.add(new T.HemisphereLight(0xfff8f0,0xd8e1ed,1.63))
+ let light=new T.DirectionalLight(0xfff4e3,1.7)
+ light.position.set(200,2000,1340);light.target.position.set(760,0,480);light.castShadow=true
+ Object.assign(light.shadow.camera,{left:-1100,right:1100,top:1050,bottom:-1050,near:5,far:4500})
+ light.shadow.mapSize.set(2048,2048);light.shadow.bias=-.00015;light.shadow.normalBias=.55
+ scene.add(light,light.target)
+}catch(e){renderer=null}
+mark('views',0);select(meta[location.hash.slice(1)]?location.hash.slice(1):'A')
+</script></html>
+
+
