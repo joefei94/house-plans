@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>东边户 · 空户型对照</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#203934;font:15px "Microsoft YaHei",sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:19px 3%;border-bottom:1px solid #dbded5;background:#fffef9}b{font-size:20px}small,footer{color:#61736c;font-size:13px}button,a{font:inherit;border:none;border-radius:9px;padding:10px 14px;cursor:pointer;background:#e7ebe3;color:inherit;text-decoration:none}button:hover,a:hover{background:#d4e4db}button.on,nav button.on,a.primary{background:#164e43;color:white}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:21px;padding:20px 3% 10px}nav{display:block}nav button{display:flex;align-items:center;text-align:left;width:100%;padding:15px 12px;gap:14px;margin-bottom:9px;background:#fffef9;border:1px solid #e1e2d9}nav strong{font:26px Georgia}nav span{font-size:12px;display:block;opacity:.78;margin-top:6px}section{border:1px solid #dde0d6;background:#fffef9;border-radius:16px;overflow:hidden}.row{padding:13px 18px;justify-content:space-between}.row div{display:flex;gap:5px;flex-wrap:wrap}.row button{font-size:13px;padding:8px 11px}#stage{position:relative;height:clamp(410px,61vh,900px);background:radial-gradient(#fffdf7,#e9eae3);overflow:hidden}canvas,#still{width:100%;height:100%;object-fit:contain;display:block;touch-action:none;cursor:grab}#still{background:white;cursor:zoom-in;touch-action:auto}#stage em{position:absolute;top:14px;left:18px;color:#45665d;pointer-events:none;font:italic 15px Georgia}#stage [hidden]{display:none}aside{padding:10px 3px;line-height:1.85;font-size:14px}footer{padding:5px 3% 20px;justify-content:space-between}#info{color:#1a564a}#tools{justify-content:center}
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#203934;font:15px "Microsoft YaHei",sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:19px 3%;border-bottom:1px solid #dbded5;background:#fffef9}b{font-size:20px}small,footer{color:#61736c;font-size:13px}button,a{font:inherit;border:none;border-radius:9px;padding:10px 14px;cursor:pointer;background:#e7ebe3;color:inherit;text-decoration:none}button:hover,a:hover{background:#d4e4db}button.on,nav button.on,a.primary{background:#164e43;color:white}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:21px;padding:20px 3% 10px}nav{display:block}nav button{display:flex;align-items:center;text-align:left;width:100%;padding:15px 12px;gap:14px;margin-bottom:9px;background:#fffef9;border:1px solid #e1e2d9}nav strong{font:26px Georgia}nav span{font-size:12px;display:block;opacity:.78;margin-top:6px}section{border:1px solid #dde0d6;background:#fffef9;border-radius:16px;overflow:hidden}.row{padding:13px 18px;justify-content:space-between}.row div{display:flex;gap:5px;flex-wrap:wrap}.row button{font-size:13px;padding:8px 11px}#stage{position:relative;height:clamp(410px,61vh,900px);background:radial-gradient(#fffdf7,#e9eae3);overflow:hidden}canvas,#still{width:100%;height:100%;object-fit:contain;display:block;touch-action:none;cursor:grab}#still{background:white;cursor:zoom-in;touch-action:auto}#stage em{position:absolute;top:14px;left:18px;color:#45665d;pointer-events:none;font:italic 15px Georgia}#stage [hidden]{display:none}aside{padding:10px 3px;line-height:1.85;font-size:14px}footer{padding:5px 3% 20px;justify-content:space-between}#info{color:#1a564a}
 @media(max-width:900px){main{display:flex;flex-direction:column;gap:6px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}nav button{margin:0;font-size:13px;gap:6px;padding:8px}nav span{display:none}nav strong{font-size:18px}aside{grid-column:1/-1;padding:6px}#stage{height:48vh}.row{padding:10px}header{padding:12px}a{font-size:13px}}
 
 #labels,#labels svg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -10,7 +10,7 @@
 select{padding:6px;background:#f1f5ef;color:#204a41;border:1px solid #ccd8d1;border-radius:6px}input{accent-color:#166052;vertical-align:middle}
 .stat{display:flex;justify-content:space-between;border-bottom:1px solid #dde3db;padding:3px 0}.stat:hover{background:#e5efe7}#info{line-height:1.55}#info b{font-size:16px}#info small{display:block;margin:10px 0}#info button{width:100%}#info button:hover{background:#d4e4db}
 @media(max-width:900px){nav{grid-template-columns:1fr 1fr}#info{max-height:104px;overflow:auto;font-size:13px}#filters{gap:6px;padding:6px}.pin{font-size:11px;padding:2px 4px}#stage{height:50vh}}
-#info .stat strong{font:600 14px "Microsoft YaHei",sans-serif}#info .stat{align-items:center}#info .stat:hover{cursor:pointer}#cv{touch-action:none}.pin.hot{z-index:2}
+#info .stat strong{font:600 14px "Microsoft YaHei",sans-serif}#info .stat{align-items:center}#info .stat:hover{cursor:pointer}#cv,.pin{touch-action:none}.pin.hot{z-index:2}
 #measure{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 14px;font-size:13px;border-top:1px solid #eee}
 #measure button,#measure select{font:inherit;color:inherit;padding:6px 9px;border:1px solid #d6dfd9;border-radius:7px;background:#f4f6f2}
 #measure label{display:flex;align-items:center;gap:5px}#cut{width:95px;accent-color:#164e43}
@@ -18,6 +18,49 @@ select{padding:6px;background:#f1f5ef;color:#204a41;border:1px solid #ccd8d1;bor
 section:fullscreen{display:flex;flex-direction:column;overflow:auto;border-radius:0}section:fullscreen #stage{flex:1;min-height:280px}
 #measure select:focus{outline:2px solid #357b71}
 @media(max-width:650px){#measure{padding:5px;gap:4px}#measure button,#measure select{padding:5px}}
+
+.mobile{display:none}
+@media (max-width:900px), (max-height:550px) and (pointer:coarse){
+ body{margin:0;overflow:hidden;background:#fffef9;font-size:14px}
+ .mobile{display:flex}footer,header small,header div,#name,#badge,#measure,#filters,#info{display:none!important}
+ header{height:44px;padding:0 14px}header b{font-size:16px}
+ main{display:block;padding:0}nav{display:flex;padding:4px 10px;gap:6px}nav button{flex:1;margin:0;padding:6px 10px;height:40px;font-size:13px}
+ section{border:0;border-radius:0}section>.row{padding:2px 10px 6px}
+ #modes{width:100%}#modes button{flex:1;min-height:36px}
+ #stage{position:fixed;inset:136px 0 calc(54px + env(safe-area-inset-bottom));height:auto}
+ #dock,#float,#heightBar,#quick,#more{position:fixed;z-index:10;gap:5px}
+ #dock{bottom:0;left:0;right:0;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#fffef9;border-top:1px solid #ddd}
+ #dock button{flex:1;height:44px}
+ #more{right:6px;top:2px;background:transparent;font-weight:bold}
+ #float{top:144px;right:8px}
+ #float button,#heightBar,#quick{background:#fffef9ef;box-shadow:0 2px 10px #183c3220;border-radius:12px;padding:9px 12px;min-height:40px}
+ #heightBar,#quick{bottom:calc(65px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);align-items:center;white-space:nowrap}
+ #heightBar label{display:flex;align-items:center;gap:8px}#cut{width:32vw}#quick{display:none;padding:4px}
+ body.measuring #quick{display:flex}body.measuring #heightBar,body.static :is(#dock,#heightBar,#float,#quick){display:none}
+ body.static #stage{bottom:0}
+ #sheet{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fffef9;border-radius:20px 20px 0 0;box-shadow:0 -5px 28px #183c3229;padding:0 16px calc(14px + env(safe-area-inset-bottom));max-height:46dvh;overflow:auto;display:none}
+ #sheet.open{display:block}
+ #handle{position:sticky;top:0;background:#fffef9;display:flex;justify-content:space-between;align-items:center;height:48px;touch-action:none}
+ #handle:before{content:"";position:absolute;left:45%;top:6px;width:10%;height:4px;background:#c8d2cc;border-radius:5px}
+ #sheet #full{display:none}#sheet #info{display:block!important;max-height:none;padding:0;font-size:15px}
+ #sheet :is(#filters,#measure,#links){display:flex!important;gap:10px;padding:8px 0;flex-wrap:wrap}
+ #sheet :is(button,select,label,a,.stat){min-height:40px;font-size:15px;align-items:center}
+ #sheet label{display:flex;width:46%}#sheet select{width:100%;font-size:16px}
+ #sheet input{width:19px;height:19px}#sheet small{display:block;line-height:1.6}
+ #sheet #links small{width:100%}
+ body.wide header,body.wide section>.row{display:none}
+ body.wide #stage{top:0}body.wide #float{top:6px}
+ body.wide nav{position:fixed;top:4px;left:0;z-index:9}body.wide nav button{font-size:0;gap:0}
+}
+@media (orientation:landscape) and (max-height:550px){
+ header,section>.row{display:none}
+ nav{position:fixed;top:3px;left:0;z-index:9}nav button{font-size:0;gap:0}
+ #stage{inset:0}#float{top:6px}#dock{left:auto;right:6px;bottom:50%;transform:translateY(50%);flex-direction:column;background:none;border:none;padding:0}
+ #heightBar,#quick{bottom:6px}#heightBar{left:8px;transform:none}#cut{width:12vw}#sheet{right:auto;width:45vw;max-height:85dvh}
+ #more{left:142px;right:auto;top:7px;background:#fffef9}
+ #dock button{padding:9px 12px}
+ #sheet #modes{display:flex;gap:4px}
+}
 </style>
 <header><b>东边户　/　空户型对照</b><small>V11 / V12　·　建筑 133 ㎡　/　套内 107 ㎡</small><div><a id="pic" target="_blank">原生渲染图 ↗</a> <a id="file" class="primary">下载 .sh3d</a></div></header>
 <main><nav id="list"></nav><section><div class="row"><b id="name"></b><div id="modes"></div></div><div id="filters"><select id="basis" aria-label="尺寸口径"><option>图纸尺寸</option><option>模型净尺寸</option></select><select id="pick" aria-label="查看对象"><option value="">选择房间或门窗</option></select><label><input id="names" type="checkbox">名称</label><label><input id="areas" type="checkbox">面积</label><label><input id="dims" type="checkbox">选中尺寸</label><label><input id="openings" type="checkbox">门窗 · mm</label></div><div id="measure">
@@ -27,8 +70,13 @@ section:fullscreen{display:flex;flex-direction:column;overflow:auto;border-radiu
 <select id="angleView" aria-label="标准视角"><option>标准视角</option><option>正俯视</option><option>南立面</option><option>北立面</option><option>东立面</option><option>西立面</option></select>
 <button id="full">全屏</button><small id="guide"></small></div>
 <div id="stage"><svg id="rulers" xmlns="http://www.w3.org/2000/svg"></svg><div id="labels"></div><canvas id="cv"></canvas><img id="still" hidden><em id="badge"></em></div>
-<div class="row" id="tools"><div id="views"></div><div id="adjust"></div></div></section></main>
+</section></main>
 <footer><span id="hint"></span><span>概念方案 · 门窗为示意，结构与排水条件待核实</span></footer>
+<button class="mobile" id="more" aria-label="更多选项">•••</button>
+<div class="mobile" id="float"><button id="resetCam">复位</button><button id="expand">全屏</button></div>
+<div class="mobile" id="heightBar"></div><div class="mobile" id="quick"><button id="done">退出测量</button></div>
+<div class="mobile" id="dock"></div>
+<div class="mobile" id="sheet"><div id="handle"><strong></strong><button id="dismiss">收起</button></div><div id="panel"></div></div>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -75,19 +123,13 @@ function layout(y){
 }
 const data={V11:layout(445),V12:layout(530)}
 const meta={V11:['原始分区','次卧二进深 3.00 m','次卧二约 8.85 ㎡，主卧约 19.57 ㎡。两扇卧室门位于调整前的位置。'],V12:['次卧二南扩','次卧二进深 3.85 m','南墙及两扇卧室门南移 850 mm。次卧二约 11.36 ㎡，主卧约 17.96 ㎡。主卫位置不变。']}
-let highlight=false
-let id='V11',mode=0,scene,cam,renderer,root,low=true,alpha=-.22,elev=1.05,X=760,Y=480,span=1150,focus=0
+
+let id='V11',mode=0,scene,cam,renderer,root,low=true,alpha=-.22,elev=1.05,X=760,Y=480,span=1150
 function btn(parent,label,fn){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;$(parent).append(b);return b}
 function mark(p,n){[...$(p).children].forEach((b,i)=>b.classList.toggle('on',i==n))}
 for(let k in meta)btn('list','<strong>'+k+'</strong><div>'+meta[k][0]+'<span>'+meta[k][1]+'</span></div>',()=>select(k))
 $('list').insertAdjacentHTML('beforeend','<aside id="info"></aside>')
 ;['互动 3D','平面图','原生渲染'].forEach((n,i)=>btn('modes',n,()=>show(i)))
-const views=[[760,480,1150],[1190,475,820],[935,290,475],[743,708,615],[1320,665,680]]
-;['全屋','卧室交界','公卫','横厅','主卧'].forEach((n,i)=>btn('views',n,()=>{focus=i;picked=['','','公卫','客厅及过道','主卧'][i];[X,Y,span]=views[i];alpha=i?0:-.22;elev=i?1.29:1.05;mark('views',i);show(0)}))
-let toggle=btn('adjust','显示差异',()=>{highlight=!highlight;toggle.textContent=highlight?'隐藏差异':'显示差异';show(0)})
-let heightBtn=btn('adjust','切换全高墙',()=>{setCut(low?300:80)})
-btn('adjust','俯视',()=>{alpha=0;elev=1.569;show(0)})
-btn('adjust','−',()=>zoom(1.2));btn('adjust','＋',()=>zoom(.83))
 function select(k){pending=[];hover=null;id=k;mark('list',Object.keys(meta).indexOf(k));$('name').textContent=k+'　'+meta[k][0];$('pic').href=assets[k][1];$('file').href=assets[k][2];$('file').download='east-empty-'+k.toLowerCase()+'.sh3d';show(mode)}
 let net=false, picked='', rooms, tag='',press=null
 const opts={names:true,areas:true,dims:true,openings:false}
@@ -130,7 +172,7 @@ function spaces(){
  return result
 }
 const fmt=a=>(a+1e-9).toFixed(2), mm=v=>Math.round(v*10)+' mm'
-function choose(v){picked=picked===v?'':v;show(0)}
+function choose(v){picked=picked===v?'':v;show(0);if(compact.matches)panel('面积')}
 function detail(){
  let r=rooms[picked],o=holes()[ops.indexOf(picked)],w=walls()[+picked.slice(1)]
  let lines=[],title=picked,note=''
@@ -181,7 +223,7 @@ function labels(){
  if(n!==picked)label(...point(...r.anchor),[opts.names?n:'',opts.areas?fmt(r.area)+' ㎡':''].filter(Boolean).join('<br>'),n,n===picked)}
  $('labels').innerHTML=html
 }
-$('labels').onclick=e=>{if(e.target.dataset.key)choose(e.target.dataset.key)}
+
 function hit(e){
  let b=$('cv').getBoundingClientRect(),ray=new T.Raycaster()
  ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},cam)
@@ -199,11 +241,11 @@ for(let key in opts){let el=$(key);el.checked=opts[key];el.onchange=()=>{opts[ke
 
 function show(m){
  hover=null;
- mode=renderer?m:m||2;mark('modes',mode);$('measure').style.display=mode?'none':'flex';$('rulers').style.display=mode?'none':'block';$('cv').hidden=!!mode;$('still').hidden=!mode;$('tools').style.display=mode?'none':'flex'
- $('hint').textContent=!renderer?'当前浏览器未启用 WebGL，可查看原生渲染与平面图。':mode?'点击图片打开高清原图':'点击房间、墙或门窗查看尺寸 · 拖动旋转 · 滚轮缩放 · 右键平移'
+ mode=renderer?m:m||2;document.body.classList.toggle('static',!!mode);if(mode)closePanel();mark('modes',mode);$('measure').style.display=mode?'none':'flex';$('rulers').style.display=mode?'none':'block';$('cv').hidden=!!mode;$('still').hidden=!mode
+ $('hint').textContent=!renderer?'当前浏览器未启用 WebGL，可查看原生渲染与平面图。':mode?'点击图片打开高清原图':'点击房间、墙或门窗查看尺寸 · 拖动旋转 · 双指或滚轮缩放 · 右键平移'
  $('badge').textContent=mode?'':id+'  /  '+(low?'墙高 '+$('level').textContent:'全高视图')
  $('filters').style.display=mode?'none':'flex';$('labels').hidden=!!mode;rooms=spaces();detail();if(mode){$('still').src=assets[id][mode-1];return}
- heightBtn.textContent=low?'切换全高墙':'切换低墙';build();draw()
+ build();draw()
 }
 $('still').onclick=()=>open($('still').src)
 const mats={},geo={}
@@ -237,20 +279,59 @@ function build(){
  }
  tag=wallKey;solid(pos,start+len+t/2);tag=""
  }
- if(rooms[picked])for(let [x,y,u,v] of rooms[picked].cells)piece(x,y,0,u-x,v-y,1,"#7fbdaf");if(highlight)piece(1035,445,1,295,85,2,'#d89153')
+ if(rooms[picked])for(let [x,y,u,v] of rooms[picked].cells)piece(x,y,0,u-x,v-y,1,"#7fbdaf");
 }
+let panX=0,panY=0
 function draw(){
  if(!renderer||mode)return
- let w=$('stage').clientWidth,h=$('stage').clientHeight,scale=Math.max(span,span*1.48*h/w)/2
- renderer.setSize(w,h,false);cam.left=-scale*w/h;cam.right=-cam.left;cam.top=scale;cam.bottom=-scale
+ let w=$('stage').clientWidth,h=$('stage').clientHeight,scale=Math.max(span*(landscape.matches?1.16:1),span*(compact.matches?1.60:1.48)*h/w)/2
+ renderer.setSize(w,h,false);cam.left=-scale*w/h;cam.right=-cam.left;cam.top=scale;cam.bottom=-scale;cam.left+=panX;cam.right+=panX;cam.top+=panY;cam.bottom+=panY
  cam.position.set(X+3300*Math.sin(alpha)*Math.cos(elev),3300*Math.sin(elev)+(elev===0?150:60),Y+3300*Math.cos(alpha)*Math.cos(elev))
  cam.lookAt(X,elev===0?150:60,Y);cam.updateProjectionMatrix();renderer.render(scene,cam);labels();$('labels').hidden=!!meter.value||elev===0;paint()
 }
 function zoom(f){span=Math.max(190,Math.min(2200,span*f));draw()}
 let last
-$('cv').onpointerdown=e=>{press=e;last=e;$('cv').setPointerCapture(e.pointerId)}
-$('cv').onpointercancel=()=>last=press=null; $('cv').onpointerup=e=>{last=null;if(press&&press.button===0&&Math.hypot(press.clientX-e.clientX,press.clientY-e.clientY)<5)meter.value?recordPoint(e):choose(hit(e));press=null}
-$('cv').onpointermove=e=>{
+const fingers=new Map()
+function gap(){
+ const [a,b]=fingers.values()
+ return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+}
+$('stage').onpointerdown=e=>{
+ if(mode)return
+ clearTimeout(tapTimer)
+ $('stage').setPointerCapture(e.pointerId)
+ if(e.pointerType==='touch')fingers.set(e.pointerId,e)
+ press=last=fingers.size>1?null:e
+}
+function release(e){
+ fingers.delete(e.pointerId)
+ const start=press
+ press=null
+ last=fingers.values().next().value
+ if(e.type==='pointerup'&&start&&start.button===0&&Math.hypot(start.clientX-e.clientX,start.clientY-e.clientY)<5){
+ if(meter.value)recordPoint(e)
+ else tapModel(start.target.dataset.key||hit(e),e)
+ }
+}
+$('stage').onpointercancel=$('stage').onpointerup=release
+$('stage').onpointermove=e=>{
+ if(mode)return
+ if(fingers.has(e.pointerId)){
+ const before=fingers.size===2?gap():0,prev=fingers.get(e.pointerId)
+ fingers.set(e.pointerId,e)
+ if(fingers.size>1){
+ if(before>1&&gap()>1){
+ const [a,b]=fingers.values(),r=$('stage').getBoundingClientRect()
+ const dx=(e.clientX-prev.clientX)/2,dy=(e.clientY-prev.clientY)/2
+ const x=(a.clientX+b.clientX-r.width)/2-r.left,y=(a.clientY+b.clientY-r.height)/2-r.top
+ const unit=(cam.top-cam.bottom)/r.height,next=Math.max(190,Math.min(2200,span*before/gap()))
+ panX+=unit*(x*(1-next/span)-dx);panY-=unit*(y*(1-next/span)-dy)
+ span=next;draw()
+ }
+ return
+ }
+ }
+
  if(!last){
  if(meter.value){hover=sample(e);paint();return}
  let key=hit(e),w=key.startsWith('W')?walls()[+key.slice(1)]:null
@@ -261,8 +342,8 @@ $('cv').onpointermove=e=>{
  if(e.buttons==2||e.shiftKey){let f=span/$('cv').clientHeight;X-=(dx*Math.cos(alpha)+dy*Math.sin(alpha))*f;Y-=(dy*Math.cos(alpha)-dx*Math.sin(alpha))*f}
  else{alpha-=dx*.008;elev=Math.min(1.569,Math.max(.19,elev+dy*.008))}draw()
 }
-$('cv').oncontextmenu=e=>e.preventDefault()
-$('cv').onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))}
+$('stage').oncontextmenu=e=>{if(!mode)e.preventDefault()}
+$('stage').onwheel=e=>{if(mode)return;e.preventDefault();zoom(Math.exp(e.deltaY*.001))}
 window.onresize=draw
 window.onkeydown=e=>{if(e.target.matches("input,select"))return;let keys=Object.keys(meta);if(['ArrowLeft','ArrowRight'].includes(e.key))select(keys[(keys.indexOf(id)+1)%2])}
 try{
@@ -294,9 +375,9 @@ function setCut(n){
 $('cut').oninput=e=>setCut(+e.target.value)
 function standard(i){
  if(!i)return
- X=760;Y=480;span=i<4?1150:780
+ panX=panY=0;X=760;Y=480;span=i<4?1150:780
  elev=i===1?Math.PI/2:0;alpha=[0,0,0,Math.PI,Math.PI/2,-Math.PI/2][i]
- mark('views',-1);$('angleView').selectedIndex=0
+ $('angleView').selectedIndex=0
  if(i>1&&['plan','area'].includes(meter.value)){meter.value='';pending=[];$('cv').style.cursor='grab'}
  if(i>1)setCut(300);else show(0)
 }
@@ -357,6 +438,7 @@ function finish(){
  pending=[];hover=null;saveMeasures();paint()
 }
 function paint(){
+ document.body.classList.toggle('measuring',!!meter.value)
  const kind=meter.value
  $('closeArea').hidden=kind!=='area';$('closeArea').disabled=pending.length<3
  $('guide').textContent=kind?({area:'依次点选地面，点起点或闭合结束',plan:'点两处测地面投影距离',height:'点两处测高差',line:'点两处测空间距离'}[kind]+' · 绿色吸附墙轴端点或门窗边角 · 拖动旋转'):''
@@ -391,6 +473,104 @@ function paint(){
  $('rulers').innerHTML=svg
 }
 
-mark('views',0);select(meta[location.hash.slice(1)]?location.hash.slice(1):'V11')
+const compact=matchMedia('(max-width:900px), (max-height:550px) and (pointer:coarse)')
+const landscape=matchMedia('(orientation:landscape) and (max-height:550px)')
+const homes=new Map()
+function moveControl(el,parent){
+ const slot=document.createComment(el.id)
+ el.before(slot);homes.set(el,slot);parent.append(el)
+}
+function restore(el){
+ if(homes.has(el)){homes.get(el).replaceWith(el);homes.delete(el)}
+}
+const heightLabel=$('cut').parentElement,links=document.querySelector('header div')
+links.id='links'
+function closePanel(){
+ clearTimeout(tapTimer)
+ for(const el of [...$('panel').children])restore(el)
+ $('panel').replaceChildren();$('sheet').classList.remove('open')
+ for(const b of $('dock').children)b.classList.remove('on')
+}
+function mobileLayout(){
+ closePanel()
+ for(const el of [...homes.keys()])restore(el)
+ document.body.classList.remove('wide');$('expand').textContent='全屏'
+ if(compact.matches){
+ moveControl(heightLabel,$('heightBar'))
+ for(const key of ['undo','closeArea'])moveControl($(key),$('quick'))
+ }
+ draw()
+}
+function resetView(){
+ previousTap=null
+ panX=panY=0;X=760;Y=480;alpha=-.22;elev=1.05;span=1150;picked='';closePanel();show(0)
+}
+function panel(title){
+ closePanel()
+ const box=$('panel')
+ $('handle').firstElementChild.textContent=title==='面积'&&picked?'尺寸详情':title
+ $('sheet').classList.add('open');$('sheet').scrollTop=0
+ for(const b of $('dock').children)b.classList.toggle('on',b.textContent===title)
+ if(title==='面积'){
+ moveControl($('basis'),box);moveControl($('info'),box)
+ }else if(title==='标注')moveControl($('filters'),box)
+ else if(title==='测量'){
+ moveControl($('measure'),box)
+ btn('panel','开始选点',closePanel)
+ }else if(title==='视角'){
+ moveControl($('angleView'),box)
+ btn('panel','恢复全屋视角',resetView)
+ }else{
+ if(landscape.matches)moveControl($('modes'),box)
+ moveControl(document.querySelector('header small'),box)
+ moveControl(links,box)
+ const tip=document.createElement('small')
+ tip.textContent='单指旋转，双指缩放或平移。双击房间放大，双击空白复位。概念方案，门窗为示意，结构与排水条件待核实。'
+ box.append(tip)
+ }
+}
+for(const title of ['视角','标注','测量','面积'])btn('dock',title,()=>{
+ if(title==='面积'){picked='';show(0)}
+ panel(title)
+})
+$('resetCam').onclick=resetView
+$('more').onclick=()=>panel('更多')
+$('dismiss').onclick=closePanel
+$('done').onclick=()=>{meter.value='';meter.onchange()}
+$('expand').onclick=()=>{
+ const wide=document.body.classList.toggle('wide')
+ $('expand').textContent=wide?'退出':'全屏'
+ if(wide&&document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{})
+ else if(!wide&&document.fullscreenElement)document.exitFullscreen()
+}
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement){document.body.classList.remove('wide');$('expand').textContent='全屏'}
+})
+let grip
+$('handle').onpointerdown=e=>{grip=e.clientY;if(e.target.tagName!=='BUTTON')$('handle').setPointerCapture(e.pointerId)}
+$('handle').onpointerup=e=>{if(e.clientY-grip>35)closePanel()}
+$('angleView').addEventListener('change',closePanel)
+$('pick').addEventListener('change',()=>{if(compact.matches)panel('面积')})
+$('list').addEventListener('click',e=>{if(e.target.closest('#list>button'))closePanel()})
+$('modes').addEventListener('click',closePanel)
+let previousTap,tapTimer
+function tapModel(key,e){
+ if(!compact.matches)return choose(key)
+ const double=previousTap&&e.timeStamp-previousTap.timeStamp<350&&Math.hypot(e.clientX-previousTap.clientX,e.clientY-previousTap.clientY)<28
+ clearTimeout(tapTimer);previousTap=double?null:e
+ if(double&&!key)return resetView()
+ if(double&&rooms[key]){
+ const r=rooms[key]
+ ;[X,Y]=r.anchor;panX=panY=0
+ const xs=r.cells.flatMap(c=>[c[0],c[2]]),ys=r.cells.flatMap(c=>[c[1],c[3]])
+ span=Math.max(330,Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))
+ picked=key;closePanel();show(0);return
+ }
+ if(!key){picked='';closePanel();show(0);return}
+ tapTimer=setTimeout(()=>choose(key),double?0:355)
+}
+compact.onchange=landscape.onchange=mobileLayout
+select(meta[location.hash.slice(1)]?location.hash.slice(1):'V11')
+mobileLayout()
 </script></html>
 
